@@ -10,7 +10,7 @@ Looking for commercial cleaning? See its sister app, [SweepPlan](https://github.
 
 ## Download
 
-**Android:** on your phone, open the [latest release](https://github.com/bin4ryh4Kr/roomleaf/releases/latest), download the `.apk` and open it. Your phone will ask you to allow the install.
+**Android:** get it free at **[beautyandmusclepm.com/apps](https://beautyandmusclepm.com/apps?utm_source=github&utm_medium=readme&utm_campaign=roomleaf)**. Fill in the short form, tap the download, and open the `.apk` on your phone. Your phone will ask you to allow the install.
 
 **iPhone:** not yet.
 
