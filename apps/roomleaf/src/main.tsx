@@ -1,6 +1,8 @@
 import React, { useEffect, useState } from "react";
 import { createRoot } from "react-dom/client";
 import {
+  AppearanceSettings,
+  initializeAppearance,
   AiModelCard,
   AppLock,
   AppLockSettings,
@@ -26,6 +28,8 @@ import {
   type SurveyRoom,
 } from "@cleaning/core";
 import "./style.css";
+import "../../../packages/core/src/appearance.css";
+initializeAppearance("roomleaf");
 
 const bidKey = "roomleaf:homes:v1";
 const ratesKey = "roomleaf:rates:v1";
@@ -75,6 +79,7 @@ function App() {
     | "price"
     | "documents"
     | "operations"
+    | "preferences"
     | "settings"
   >("home");
   const [moreOpen, setMoreOpen] = useState(false);
@@ -144,8 +149,8 @@ function App() {
             <small>Home cleaning studio</small>
           </div>
         </div>
-        <button className="plain" onClick={() => setView("settings")}>
-          Rates
+        <button className="plain" onClick={() => setView("preferences")}>
+          Settings
         </button>
       </header>
       <main>
@@ -417,6 +422,7 @@ function App() {
             />
           </>
         ) : null}
+        {view === "preferences" && <><h1>Settings</h1><AppearanceSettings app="roomleaf" /><button className="settingsBusiness" onClick={() => setView("settings")}>Business profile, pricing and app lock →</button><DataVault app="roomleaf" /></>}
         {view === "settings" ? (
           <>
             <div className="step">YOUR BUSINESS / RATES</div>
@@ -587,7 +593,7 @@ function App() {
               />
             </div>
             <AiModelCard />
-            <DataVault app="roomleaf" />
+
             <div className="actions">
               <button className="secondary" onClick={() => setView("home")}>
                 Back
@@ -630,14 +636,14 @@ function App() {
         >
           ▤<span>Docs</span>
         </button>
-        <button className={moreOpen || ["operations", "settings"].includes(view) ? "active" : ""} aria-expanded={moreOpen} aria-controls="roomleaf-more" onClick={() => setMoreOpen(open => !open)}>⋯<span>More</span></button>
+        <button className={moreOpen || ["operations", "settings", "preferences"].includes(view) ? "active" : ""} aria-expanded={moreOpen} aria-controls="roomleaf-more" onClick={() => setMoreOpen(open => !open)}>⋯<span>More</span></button>
       </nav>
       {moreOpen && <div className="mobileMore" id="roomleaf-more">
         <button className="mobileMoreBackdrop" aria-label="Close more menu" onClick={() => setMoreOpen(false)} />
         <div className="mobileMoreSheet" role="dialog" aria-modal="true" aria-label="More sections">
           <div className="mobileMoreHeading"><strong>More in Roomleaf</strong><button aria-label="Close more menu" onClick={() => setMoreOpen(false)}>×</button></div>
           <button onClick={() => { setView("operations"); setMoreOpen(false); }}><span>☷</span><b>Work</b><small>Clients, crews and expenses</small></button>
-          <button onClick={() => { setView("settings"); setMoreOpen(false); }}><span>⚙</span><b>Rates and settings</b><small>Pricing and backup</small></button>
+          <button onClick={() => { setView("preferences"); setMoreOpen(false); }}><span>⚙</span><b>Settings</b><small>Appearance, backup and pricing</small></button>
         </div>
       </div>}
     </div>
