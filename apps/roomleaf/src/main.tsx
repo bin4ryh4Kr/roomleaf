@@ -83,7 +83,7 @@ function App() {
     | "settings"
   >("home");
   const [moreOpen, setMoreOpen] = useState(false);
-  const [bid, setBid] = useState<ResBid>({ ...DEFAULT_RES, job: "standard" });
+  const [bid, setBid] = useState<ResBid>(() => load("roomleaf:in-progress:v1", { ...DEFAULT_RES, job: "standard" }));
   const [rates, setRates] = useState<Rates>(() =>
     load(ratesKey, INDUSTRY_RATES()),
   );
@@ -92,6 +92,8 @@ function App() {
   );
   const [records, setRecords] = useState(() => readRecords<ResBid>(bidKey));
   const [notice, setNotice] = useState("");
+  // Android can close the app while the camera is open, so keep the estimate in progress on the phone.
+  useEffect(() => { try { localStorage.setItem("roomleaf:in-progress:v1", JSON.stringify(bid)); } catch { /* storage full: the Save button reports it */ } }, [bid]);
   useEffect(() => {
     const pricing = () => { setRates(load(ratesKey, INDUSTRY_RATES())); setCosts(load(costsKey, INDUSTRY_COSTS())); };
     const recordsChanged = () => setRecords(readRecords<ResBid>(bidKey));
@@ -171,6 +173,7 @@ function App() {
               >
                 Start a home estimate <span>→</span>
               </button>
+              {(!!bid.survey?.length || !!bid.client.trim() || bid.sqft > 0) && <button className="secondary" onClick={() => setView("walkthrough")}>Continue {bid.client.trim() || "the home in progress"}</button>}
             </section>
             <section className="list">
               <div className="sectionHead">
