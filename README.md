@@ -4,13 +4,13 @@
 <p align="center">Made by <a href="https://www.beautyandmusclepm.com/?utm_source=github&utm_medium=readme&utm_campaign=roomleaf">Beauty &amp; Muscle</a>, a veteran-owned and woman-owned cleaning company in coastal North Carolina.</p>
 <p align="center"><img src="docs/screen-home.png" width="240" alt="Roomleaf home screen"> <img src="docs/screen-prices.png" width="240" alt="Roomleaf price setup"></p>
 
-> **Preview.** Roomleaf 0.1.0 is an early public preview. The core estimating flow works; some features below are still being checked on real phones (noted where that applies). Back up your data from Settings.
+> **Preview.** Roomleaf is an early public preview. The core estimating flow works; some features below are still being checked on real phones (noted where that applies). Back up your data from Settings.
 
 Looking for commercial cleaning? See its sister app, [SweepPlan](https://github.com/bin4ryh4Kr/sweepplan).
 
 ## Download
 
-**Android:** get it free at **[beautyandmusclepm.com/apps](https://beautyandmusclepm.com/apps?utm_source=github&utm_medium=readme&utm_campaign=roomleaf)**. Fill in the short form, tap the download, and open the `.apk` on your phone. Your phone will ask you to allow the install.
+**Android:** get it free at **[beautyandmusclepm.com/apps](https://beautyandmusclepm.com/apps?utm_source=github&utm_medium=readme&utm_campaign=roomleaf)**. Fill in the short form, tap the download, and open the `.apk` on your phone. Your phone will ask you to allow the install. The app does not update itself: get new versions from the same page and install over the old one to keep your data.
 
 **iPhone:** not yet.
 
@@ -21,6 +21,7 @@ Looking for commercial cleaning? See its sister app, [SweepPlan](https://github.
 - **Quote and margin preview:** see the price, the hours and what you keep before you send it.
 - **Saved homes:** keep each home so repeat visits and re-quotes take seconds.
 - **Estimates and invoices:** branded PDFs with your logo, ready to share.
+- **Scope of work drafts:** turn walkthrough notes into a scope sorted by area, with your exclusions carried over. Anything missing from the draft is listed for you to review.
 - **Pipeline and schedule:** track leads, plan the week, check crew capacity and catch double bookings.
 - **Timesheets, expenses and mileage:** log them by hand and share a report.
 - **Photo room survey (optional):** take room photos and the app suggests details for you to review. Suggestions never set the area or the price.
